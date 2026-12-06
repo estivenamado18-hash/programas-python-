@@ -1,0 +1,75 @@
+# Nombre del estudiante: Cristian Estiven Vásquez Amado
+# Programa: Ingeniería de Sistemas
+# Lenguaje: Python
+# Problema 5: Matriz de horas trabajadas
+# Código Fuente: Autoría propia
+
+DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes"]
+
+# Función para calcular el total de horas semanales
+def calcular_total(horas):
+    return sum(horas)
+
+
+# Función para clasificar la jornada laboral
+def clasificar_jornada(total):
+    if total > 40:
+        return "Sobretiempo"
+    else:
+        return "Horario estándar"
+
+
+# Función principal del programa
+def main():
+
+    # Crear una matriz para almacenar las horas
+    matriz = []
+
+    # Lista para guardar los nombres de los recursos
+    nombres = []
+
+    # Registrar los datos de los 4 recursos
+    for i in range(4):
+
+        print("\nRegistro del recurso", i + 1)
+
+        nombre = input("Ingrese el nombre del trabajador: ")
+        nombres.append(nombre)
+
+        horas_trabajadas = []
+
+        # Registrar las horas de los 5 días
+        for dia in DIAS:
+
+            while True:
+                try:
+                    horas = float(input("Ingrese las horas del " + dia + ": "))
+
+                    if horas < 0:
+                        print("Las horas no pueden ser negativas.")
+                    else:
+                        horas_trabajadas.append(horas)
+                        break
+
+                except ValueError:
+                    print("Error: ingrese un valor numérico.")
+
+        # Guardar las horas en la matriz
+        matriz.append(horas_trabajadas)
+
+    # Mostrar los resultados
+    print("\n========== REPORTE SEMANAL ==========")
+
+    for i in range(4):
+
+        total = calcular_total(matriz[i])
+
+        clasificacion = clasificar_jornada(total)
+
+        print("\nRecurso:", nombres[i])
+        print("Total de horas semanales:", total)
+        print("Clasificación:", clasificacion)
+
+
+# Ejecutar el programa
+main()
